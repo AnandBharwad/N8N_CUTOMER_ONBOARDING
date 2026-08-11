@@ -1,0 +1,152 @@
+{
+  "name": "gmail_whatsapp_notification",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1OmpmIoZS4EDesQXc9kEgdg6DiEg8kYXtMYtGfM0DGJs",
+          "mode": "list",
+          "cachedResultName": "Employees Registration (Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OmpmIoZS4EDesQXc9kEgdg6DiEg8kYXtMYtGfM0DGJs/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 928804529,
+          "mode": "list",
+          "cachedResultName": "Form responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OmpmIoZS4EDesQXc9kEgdg6DiEg8kYXtMYtGfM0DGJs/edit#gid=928804529"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f3487ee5-31bd-44b3-8121-9d5076f84665",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ome7LBtWYL61DvWi",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Google Sheets Trigger').item.json['Enter Your Email Address'] }}",
+        "subject": "=Thank you for choosing n8n!",
+        "message": "Thank you for registration !",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        208
+      ],
+      "id": "0a6a407c-cdcd-4175-a8bd-9ace355f86f4",
+      "name": "Send a mail to new regitered person ",
+      "webhookId": "6ed8b897-4666-44b4-acea-d545dab6be43",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "v2NsHhiQmU9Qo60e",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "from": "+14155238886",
+        "to": "+918511785954",
+        "toWhatsapp": true,
+        "message": "=New Registration :\nName :- {{ $json['Enter Your Name '] }}\nEmail :- {{ $json['Enter Your Email Address'] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [
+        544,
+        0
+      ],
+      "id": "19c45a81-187e-484f-b16d-e738a372f3aa",
+      "name": "Send an SMS/MMS/WhatsApp message",
+      "credentials": {
+        "twilioApi": {
+          "id": "DNmT7H6jpdbQwwFb",
+          "name": "Twilio account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "bharwadanand777@gmail.com",
+        "subject": "New registration !",
+        "message": "=<html>\n<ul>\nNew Registration :\n<li> Name : {{ $json['Enter Your Name '] }} </li>\n<li>Email : {{ $json['Enter Your Email Address'] }}</li>\n<li>Contact :{{ $json['Enter Your Contact Number']  }} </li>\n</ul>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        -208
+      ],
+      "id": "505d95ee-3c45-4ac6-a8b6-b0d1febf7e8d",
+      "name": "Send Notification to owner1",
+      "webhookId": "ea098f86-06d7-4477-b171-98f732b7a8dd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "v2NsHhiQmU9Qo60e",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a mail to new regitered person ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send an SMS/MMS/WhatsApp message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Send Notification to owner1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "19af1cac-725c-4bca-adcf-333696b7acbe",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6725922807e09a1b59a8e22de8febcc8883ee6112b0a10201cd65dbaaa4b40f5"
+  },
+  "nodeGroups": [],
+  "id": "m2leEdNmjotLxPgx",
+  "tags": []
+}
